@@ -1,0 +1,17 @@
+-- 1. A 2020-nál később született állatok neve és születési éve
+π nev, szuletesi_ev (σ szuletesi_ev > 2020 (allat))
+
+-- 2. Az állatok neve és a faj neve együtt
+π allat.nev, faj.faj_nev (allat ⨝ allat.faj_id = faj.faj_id faj)
+
+-- 3. A kutyák neve és a kapott oltások típusa
+π allat.nev, oltas.oltas_tipus (σ faj.faj_nev = 'Kutya' (allat ⨝ allat.faj_id = faj.faj_id faj ⨝ allat.allat_id = oltas.allat_id oltas))
+
+-- 4. Gazdánként az örökbefogadott állatok száma
+γ gazdi.gazdi_id, gazdi.nev; count(orokbefogadas.allat_id) (gazdi ⨝ gazdi.gazdi_id = orokbefogadas.gazdi_id orokbefogadas)
+
+-- 5. A még örökbe nem fogadott állatok neve (különbség)
+π nev (allat ⨝ (π allat_id (allat) - π allat_id (orokbefogadas)))
+
+-- 7. Gondozók és az állataik
+π gondozo.nev, allat.nev (gondozo ⟕ gondozo.gondozo_id = allat.gondozo_id allat)
