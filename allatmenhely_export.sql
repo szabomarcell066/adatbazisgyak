@@ -18,14 +18,14 @@ CREATE TABLE gazdi
 (
   gazdi_id       INT           NOT NULL,
   nev            VARCHAR2(60)  NOT NULL,
-  email          VARCHAR2(100),                -- opcionális (O)
-  varos          VARCHAR2(40)  NOT NULL,       -- a lakcím összetett attribútum
-  utca_hazszam   VARCHAR2(60)  NOT NULL,       -- komponenseire bontva
+  email          VARCHAR2(100),                
+  varos          VARCHAR2(40)  NOT NULL,      
+  utca_hazszam   VARCHAR2(60)  NOT NULL,      
   PRIMARY KEY (gazdi_id),
-  UNIQUE (email)                               -- egyedi (U), több NULL megengedett
+  UNIQUE (email)                              
 );
 
-CREATE TABLE gazdi_telefon                     -- többértékű attribútum külön táblában
+CREATE TABLE gazdi_telefon                    
 (
   gazdi_id     INT          NOT NULL,
   telefonszam  VARCHAR2(20) NOT NULL,
@@ -37,9 +37,9 @@ CREATE TABLE allat
 (
   allat_id          INT          NOT NULL,
   nev               VARCHAR2(40) NOT NULL,
-  nem               CHAR(1)      NOT NULL CHECK (nem IN ('H', 'N')),   -- H = hím, N = nőstény
+  nem               CHAR(1)      NOT NULL CHECK (nem IN ('H', 'N')),  
   szuletesi_ev      INT          NOT NULL CHECK (szuletesi_ev BETWEEN 1990 AND 2100),
-  chip_szam         CHAR(15),                                         -- opcionális (O), egyedi (U)
+  chip_szam         CHAR(15),                                         
   befogadas_datuma  DATE         NOT NULL,
   faj_id            INT          NOT NULL,
   gondozo_id        INT          NOT NULL,
@@ -49,22 +49,22 @@ CREATE TABLE allat
   FOREIGN KEY (gondozo_id) REFERENCES gondozo(gondozo_id)
 );
 
-CREATE TABLE oltas                             -- gyenge egyed: az állat nélkül nem létezik
+CREATE TABLE oltas                            
 (
   allat_id     INT          NOT NULL,
-  sorszam      INT          NOT NULL CHECK (sorszam > 0),              -- részleges kulcs
+  sorszam      INT          NOT NULL CHECK (sorszam > 0),              
   oltas_tipus  VARCHAR2(40) NOT NULL,
   datum        DATE         NOT NULL,
   PRIMARY KEY (allat_id, sorszam),
   FOREIGN KEY (allat_id) REFERENCES allat(allat_id) ON DELETE CASCADE
 );
 
-CREATE TABLE orokbefogadas                     -- N:M kapcsolótábla saját attribútumokkal
+CREATE TABLE orokbefogadas                    
 (
   allat_id  INT  NOT NULL,
   gazdi_id  INT  NOT NULL,
   datum     DATE NOT NULL,
-  dij       INT  DEFAULT 0 NOT NULL CHECK (dij >= 0),                  -- Ft
+  dij       INT  DEFAULT 0 NOT NULL CHECK (dij >= 0),                  
   PRIMARY KEY (allat_id, gazdi_id),
   FOREIGN KEY (allat_id) REFERENCES allat(allat_id),
   FOREIGN KEY (gazdi_id) REFERENCES gazdi(gazdi_id)
